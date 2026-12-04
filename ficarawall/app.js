@@ -208,18 +208,74 @@ resendBtn?.addEventListener("click", async () => {
     resendBtn.disabled = false;
   }
 });
+const recoveryBox = $("recoveryBox");
+let recoveryActive = false;
+let passwordUpdated = false;
+const resetBtn = $("resetBtn");
+resetBtn?.addEventListener("click", async () => {
+  const email = logEmail.value.trim();
+  const status = $("resetStatus");
+  if (!email || !logEmail.checkValidity()) {
+    status.textContent = "Inserisci l’email nel riquadro Accedi.";
+    return;
+  }
+  resetBtn.disabled = true;
+  status.textContent = "Richiesta in corso…";
+  try {
+    const { error } = await sb.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://francoficara.com/ficarawall/",
+    });
+    status.textContent = error
+      ? "Richiesta non riuscita. " + error.message
+      : "Se l’account esiste, cerca il link di recupero nella posta e nello spam.";
+  } catch {
+    status.textContent = "Servizio di accesso non raggiungibile. Riprova tra poco.";
+  } finally {
+    resetBtn.disabled = false;
+  }
+});
+$("recoveryForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!recoveryActive || !currentUser || passwordUpdated) return;
+  const passwordInput = $("newPassword");
+  const button = $("savePassword");
+  const status = $("recoveryStatus");
+  button.disabled = true;
+  try {
+    const { error } = await sb.auth.updateUser({ password: passwordInput.value });
+    if (error) {
+      status.textContent = error.message;
+      return;
+    }
+    passwordUpdated = true;
+    passwordInput.value = "";
+    $("recoveryForm").hidden = true;
+    status.textContent = "Password aggiornata. Ora puoi accedere con la nuova password.";
+    await sb.auth.signOut({ scope: "local" });
+  } catch {
+    status.textContent = "Servizio di accesso non raggiungibile. Riprova tra poco.";
+  } finally {
+    button.disabled = false;
+  }
+});
 logBtn.onclick = signIn;
 logoutBtn.onclick = signOut;
 addBtn.onclick = addPost;
 search.oninput = applySearch;
 
-(async function init() {
-  const { data } = await sb.auth.getSession();
-  currentUser = data.session?.user ?? null;
-  renderAuthState();
-
-  sb.auth.onAuthStateChange((_event, session) => {
-    currentUser = session?.user ?? null;
-    renderAuthState();
-  });
-})();
+sb.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user ?? null;
+  if (event === "PASSWORD_RECOVERY" && recoveryBox) {
+    recoveryActive = true;
+    authBox.style.display = "none";
+    wallBox.style.display = "none";
+    recoveryBox.hidden = false;
+  }
+  if (recoveryActive && session) return;
+  if (recoveryActive && event === "SIGNED_OUT") {
+    recoveryActive = false;
+    recoveryBox.hidden = true;
+    if (passwordUpdated) $("resetStatus").textContent = "Password aggiornata. Accedi con la nuova password.";
+  }
+  setTimeout(renderAuthState, 0);
+});
