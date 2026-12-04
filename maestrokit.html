@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MaestroKit AI | Franco Ficara</title>
-  <meta name="description" content="MaestroKit AI - Generatore didattico con supporto AI per tutte le classi della scuola primaria." />
+  <title>MaestroKit Primaria | Franco Ficara</title>
+  <meta name="description" content="MaestroKit Primaria - Schede e tracce stampabili per la scuola primaria." />
   <style>
     :root{
       --bg-1:#03060f;
@@ -629,7 +629,7 @@
   <header>
     <div class="container nav">
       <div>
-        <div class="brand-title">MaestroKit AI</div>
+        <div class="brand-title">MaestroKit Primaria</div>
         <div class="brand-sub">Schede stampabili per la scuola primaria</div>
       </div>
 
@@ -658,12 +658,7 @@
         </div>
 
         <aside class="hero-side">
-          <h2>Come funziona adesso</h2>
-          <p>
-            Se il backend AI non è ancora collegato, MaestroKit usa un generatore locale intelligente
-            per creare una scheda credibile e stampabile. Quando collegherai l'API, la stessa pagina
-            userà l'AI vera senza cambiare faccia.
-          </p>
+          <h2>Come funziona</h2><p>Per le vocali in prima trovi esercizi pronti, con soluzioni facoltative. Per gli altri argomenti puoi preparare una traccia da completare prima di stamparla.</p>
           <div class="badge-list">
             <div class="mini-badge"><strong>Classi:</strong> 1ª, 2ª, 3ª, 4ª, 5ª</div>
             <div class="mini-badge"><strong>Modalità:</strong> verifica, lezione, esercizi, semplificazione</div>
@@ -688,15 +683,9 @@
         <div class="workspace">
           <section class="panel" id="configPanel">
             <div class="panel-inner">
-              <div class="status-bar">
-                <div class="status-pill ok">Frontend pronto</div>
-                <div class="status-pill warn" id="aiStatus">AI non collegata: uso generatore locale</div>
-              </div>
-
               <h3>Configura la richiesta</h3>
               <p class="panel-intro">
-                Scegli i parametri didattici. Se il backend AI sarà collegato, questa stessa schermata
-                manderà la richiesta al server. Fino ad allora, non resti fermo: la scheda la genera lo stesso.
+                Scegli classe, materia e argomento. Le annotazioni vengono riportate nella scheda.
               </p>
 
               <div class="form-grid">
@@ -766,19 +755,19 @@
                 </div>
 
                 <div class="field full">
-                  <label for="nota">Indicazioni aggiuntive</label>
-                  <textarea id="nota" placeholder="Esempio: lessico semplice, esercizi brevi, inserire un'attività finale, usare scelta multipla con 3 opzioni..."></textarea>
+                  <label for="nota">Annotazione da stampare (facoltativa)</label>
+                  <textarea id="nota" placeholder="Esempio: leggi la consegna prima di rispondere"></textarea></textarea>
                 </div>
               </div>
 
               <div class="actions">
                 <button class="btn btn-primary" id="generaBtn" type="button">Genera scheda</button>
-                <button class="btn btn-secondary" id="generaAiBtn" type="button">Genera con AI</button>
+
                 <button class="btn btn-outline" id="resetBtn" type="button">Reimposta</button>
               </div>
 
               <div class="warning-box">
-                <strong>Genera scheda</strong> usa il generatore integrato nella pagina. <strong>Genera con AI</strong> richiede la password di accesso.
+                Il generatore funziona nel browser. Per gli argomenti senza esercizi pronti prepara una traccia da completare.
               </div>
             </div>
           </section>
@@ -799,7 +788,7 @@
               <div class="result-box" id="resultBox">
                 <div class="worksheet-head">
                   <h4>Pronto a generare</h4>
-                  <div class="worksheet-sub">Scegli i parametri a sinistra e crea una scheda vera, con domande, spazi di risposta e soluzioni.</div>
+                  <div class="worksheet-sub">Scegli i parametri a sinistra per preparare una scheda o una traccia.</div>
                 </div>
               </div>
             </div>
@@ -814,8 +803,7 @@
           <div class="section-kicker">Copertura primaria</div>
           <h2>Tutte le classi, ordinate bene</h2>
           <p>
-            Ogni classe ha il suo passo. Qui sotto c’è la mappa iniziale degli argomenti, su cui poi l’AI vera
-            potrà costruire schede ancora più ricche e precise.
+            Consulta gli argomenti proposti per ogni classe.
           </p>
         </div>
 
@@ -826,16 +814,16 @@
 
   <footer>
     <div class="container footer-inner">
-      MaestroKit AI • Franco Ficara © 2026<br>
-      Generatore di schede stampabili con struttura pronta per backend AI.
+      MaestroKit Primaria • Franco Ficara © 2026<br>
+      Schede e tracce stampabili per la scuola primaria.
     </div>
   </footer>
 
   <script>
-    const AI_ENDPOINT = 'https://maestrokit-ai-backend.onrender.com/api/generate';
-    const AI_PASSWORD = 'FrancoAI21.'; // CAMBIA QUI LA PASSWORD
-    const WHATSAPP_NUMBER = '393294254789'; // CAMBIA QUI CON IL TUO NUMERO
-    const MK_STORAGE_KEY = 'maestrokit_ai_unlocked';
+
+
+
+
 
     const data = {
       "1ª": {
@@ -903,9 +891,9 @@
     const stampaEl = document.getElementById('stampa');
     const resultBox = document.getElementById('resultBox');
     const classLibrary = document.getElementById('classLibrary');
-    const aiStatus = document.getElementById('aiStatus');
+
     const generaBtn = document.getElementById('generaBtn');
-    const generaAiBtn = document.getElementById('generaAiBtn');
+
     const resetBtn = document.getElementById('resetBtn');
 
     const questionTypeLabels = {
@@ -916,105 +904,6 @@
       abbinamento: 'Abbinamento',
       completamento: 'Completamento'
     };
-
-    function isAiUnlocked() {
-      return localStorage.getItem(MK_STORAGE_KEY) === 'yes';
-    }
-
-    function setAiGateMessage(text, color = '#cfe9d7') {
-      const msg = document.getElementById('mkAiMsg');
-      if (msg) {
-        msg.textContent = text;
-        msg.style.color = color;
-      }
-    }
-
-    function updateAiButtonState(forceBusy = false) {
-      generaAiBtn.disabled = forceBusy || !isAiUnlocked();
-      generaAiBtn.style.opacity = generaAiBtn.disabled ? '0.55' : '1';
-      generaAiBtn.style.cursor = generaAiBtn.disabled ? 'not-allowed' : 'pointer';
-      generaAiBtn.title = isAiUnlocked() ? '' : 'Accesso riservato: serve password';
-    }
-
-    function createAiGate() {
-      if (document.getElementById('mkAiGate')) return;
-
-      const warningBox = document.querySelector('#configPanel .warning-box');
-      if (!warningBox) return;
-
-      const gate = document.createElement('div');
-      gate.id = 'mkAiGate';
-      gate.style.marginTop = '16px';
-      gate.style.padding = '16px';
-      gate.style.borderRadius = '18px';
-      gate.style.border = '1px solid rgba(47,209,107,0.18)';
-      gate.style.background = 'rgba(47,209,107,0.08)';
-      gate.style.color = '#e8fff0';
-      gate.style.lineHeight = '1.7';
-      gate.style.fontSize = '0.95rem';
-
-      gate.innerHTML = `
-        <div style="font-weight:800; margin-bottom:8px;">Accesso a MaestroKit AI su contributo</div>
-        <div style="margin-bottom:12px;">
-          MaestroKit AI utilizza servizi a consumo con credito API.<br>
-          Per mantenere attivo il generatore è richiesto un piccolo contributo.<br>
-          Dopo il contributo riceverai la password di accesso.
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;">
-          <input
-            id="mkAiPassword"
-            type="password"
-            placeholder="Inserisci la password di accesso"
-            style="flex:1 1 260px; min-width:220px; padding:12px 14px; border:1px solid rgba(255,255,255,0.12); border-radius:12px; background:rgba(255,255,255,0.06); color:#fff;"
-          />
-          <button
-            id="mkAiUnlockBtn"
-            type="button"
-            style="padding:12px 16px; border:none; border-radius:999px; background:linear-gradient(135deg, #2fd16b, #1eaf57); color:#07150c; font-weight:700; cursor:pointer;"
-          >
-            Sblocca AI
-          </button>
-          <a
-            href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Ciao Franco, vorrei attivare l’accesso a MaestroKit AI.")}"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="display:inline-flex; align-items:center; justify-content:center; padding:12px 16px; border-radius:999px; background:#25D366; color:#fff; font-weight:700;"
-          >
-            Richiedi accesso su WhatsApp
-          </a>
-        </div>
-
-        <div id="mkAiMsg" style="color:#cfe9d7;">
-          Il pulsante “Genera con AI” è bloccato finché non inserisci la password corretta.
-        </div>
-      `;
-
-      warningBox.insertAdjacentElement('afterend', gate);
-
-      const input = document.getElementById('mkAiPassword');
-      const unlockBtn = document.getElementById('mkAiUnlockBtn');
-
-      unlockBtn.addEventListener('click', () => {
-        const typed = input.value.trim();
-        if (typed === AI_PASSWORD) {
-          localStorage.setItem(MK_STORAGE_KEY, 'yes');
-          updateAiButtonState(false);
-          setAiGateMessage('Accesso AI sbloccato. Ora puoi usare “Genera con AI”.', '#95f0b5');
-          input.value = '';
-        } else {
-          setAiGateMessage('Password non corretta.', '#ffb3b3');
-        }
-      });
-
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') unlockBtn.click();
-      });
-
-      if (isAiUnlocked()) {
-        setAiGateMessage('Accesso AI già sbloccato su questo dispositivo.', '#95f0b5');
-      }
-    }
 
     function populateClasses() {
       classeEl.innerHTML = '';
@@ -1095,10 +984,64 @@
       return arr[index % arr.length];
     }
 
+    function buildVowelQuestion(type, index) {
+      const words = ['MELA', 'SOLE', 'LUNA', 'PINO', 'RANA', 'UVA', 'APE', 'ORSO', 'ISOLA', 'ELEFANTE'];
+      const word = words[index % words.length];
+      const vowels = word.match(/[AEIOU]/g);
+      const firstVowel = vowels[0];
+      const answerLine = () => '<div class="answer-lines"><div class="answer-line"></div></div>';
+
+      if (type === 'scelta_multipla') {
+        const options = ['A', 'E', 'I', 'O', 'U'];
+        return {
+          type,
+          question: 'QUAL È LA PRIMA VOCALE DI ' + word + '?',
+          solution: firstVowel,
+          render: () => '<div class="options-list">' + options.map(option => '<div class="option-item">☐ ' + option + '</div>').join('') + '</div>'
+        };
+      }
+      if (type === 'vero_falso') {
+        const stated = index % 2 ? ['A', 'E', 'I', 'O', 'U'].find(vowel => vowel !== firstVowel) : firstVowel;
+        return {
+          type,
+          question: 'LA PRIMA VOCALE DI ' + word + ' È ' + stated + '.',
+          solution: stated === firstVowel ? 'Vero' : 'Falso. La prima vocale è ' + firstVowel + '.',
+          render: () => '<div class="options-list"><div class="option-item">☐ VERO</div><div class="option-item">☐ FALSO</div></div>'
+        };
+      }
+      if (type === 'abbinamento') {
+        const examples = ['APE', 'ERBA', 'ISOLA', 'ORSO', 'UVA'];
+        const group = [0, 1, 2].map(offset => examples[(index + offset) % examples.length]);
+        const letters = [group[1][0], group[2][0], group[0][0]];
+        return {
+          type,
+          question: 'ABBINA OGNI PAROLA ALLA SUA VOCALE INIZIALE.',
+          solution: group.map(item => item + ' → ' + item[0]).join(', '),
+          render: () => '<div class="match-list">' + group.map((item, position) => '<div class="match-item">' + item + '</div><div class="match-item">' + letters[position] + '</div>').join('') + '</div>'
+        };
+      }
+      if (type === 'completamento') {
+        return {
+          type,
+          question: 'SCRIVI LA VOCALE MANCANTE.',
+          solution: firstVowel,
+          render: () => '<div class="option-item">' + word.replace(firstVowel, '___') + ' · ' + ['A', 'E', 'I', 'O', 'U'].filter(vowel => vowel === firstVowel || vowel === (firstVowel === 'A' ? 'U' : 'A')).join(' / ') + '</div>'
+        };
+      }
+      return {
+        type,
+        question: 'CERCHIA LE VOCALI NELLA PAROLA ' + word + '.',
+        solution: vowels.join(', '),
+        render: answerLine
+      };
+    }
+
     function buildQuestion(config, i) {
       const type = config.tipoEsercizio === 'misto'
         ? randomPick(['risposta_aperta', 'scelta_multipla', 'vero_falso', 'completamento', 'abbinamento'], i)
         : config.tipoEsercizio;
+
+      if (config.argomento === 'Vocali') return buildVowelQuestion(type, i);
 
       const base = `${config.argomento} - ${config.materia} - classe ${config.classe}`;
 
@@ -1187,7 +1130,7 @@
       ];
 
       const teacherNote = config.nota
-        ? `<div class="teacher-note"><h5>Indicazioni aggiuntive</h5><div>${escapeHtml(config.nota)}</div></div>`
+        ? `<div class="teacher-note"><h5>Annotazione</h5><div>${escapeHtml(config.nota)}</div></div>`
         : '';
 
       const facilitation = config.facilitata
@@ -1195,7 +1138,7 @@
         : '';
 
       const solutionBox = config.soluzioni
-        ? `<div class="solutions-box"><h5>Soluzioni docente</h5>${questions.map((q, i) => `<div><strong>${i + 1}.</strong> ${escapeHtml(q.solution)}</div>`).join('<br>')}</div>`
+        ? `<div class="solutions-box"><h5>${config.argomento === 'Vocali' ? 'Soluzioni docente' : 'Traccia per le soluzioni'}</h5>${questions.map((q, i) => `<div><strong>${i + 1}.</strong> ${escapeHtml(q.solution)}</div>`).join('<br>')}</div>`
         : '';
 
       const titleMap = {
@@ -1209,7 +1152,7 @@
         <div class="worksheet">
           <div class="worksheet-head">
             <h4>${escapeHtml(titleMap[config.funzione])} • ${escapeHtml(config.materia)}</h4>
-            <div class="worksheet-sub">Argomento: ${escapeHtml(config.argomento)} • Classe ${escapeHtml(config.classe)} • Generazione locale intelligente</div>
+            <div class="worksheet-sub">Argomento: ${escapeHtml(config.argomento)} • Classe ${escapeHtml(config.classe)} • ${config.argomento === 'Vocali' ? 'Esercizi sulle vocali' : 'Traccia da completare'}</div>
           </div>
 
           <div class="result-meta">
@@ -1235,65 +1178,9 @@
       `;
     }
 
-    async function generateWithAI(config) {
-      if (!AI_ENDPOINT) {
-        throw new Error('Endpoint AI non configurato');
-      }
-
-      const response = await fetch(AI_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(config)
-      });
-
-      if (!response.ok) {
-        throw new Error('Risposta backend non valida');
-      }
-
-      const payload = await response.json();
-      if (!payload || !payload.html) {
-        throw new Error('Formato risposta AI non valido');
-      }
-      return payload.html;
-    }
-
-    function setBusy(isBusy) {
-      generaBtn.disabled = isBusy;
-      generaBtn.textContent = isBusy ? 'Attendi...' : 'Genera scheda';
-      generaAiBtn.textContent = isBusy ? 'Attendi...' : 'Genera con AI';
-      updateAiButtonState(isBusy);
-    }
-
-    function renderLocal() {
-      const config = getConfig();
-      resultBox.innerHTML = buildLocalWorksheet(config);
-    }
-
-    async function renderAI() {
-      if (!isAiUnlocked()) {
-        setAiGateMessage('Per usare l’AI devi prima inserire la password di accesso.', '#ffb3b3');
-        return;
-      }
-
-      const config = getConfig();
-      setBusy(true);
-
-      try {
-        const html = await generateWithAI(config);
-        resultBox.innerHTML = html;
-        aiStatus.textContent = 'AI collegata: scheda generata dal backend';
-        aiStatus.className = 'status-pill ok';
-      } catch (error) {
-        resultBox.innerHTML = buildLocalWorksheet(config);
-        aiStatus.textContent = 'AI non disponibile: usata generazione locale';
-        aiStatus.className = 'status-pill warn';
-      } finally {
-        setBusy(false);
-      }
-    }
-
-    generaBtn.addEventListener('click', renderLocal);
-    generaAiBtn.addEventListener('click', renderAI);
+    generaBtn.addEventListener('click', () => {
+      resultBox.innerHTML = buildLocalWorksheet(getConfig());
+    });
 
     resetBtn.addEventListener('click', () => {
       livelloEl.value = 'medio';
@@ -1309,7 +1196,7 @@
       resultBox.innerHTML = `
         <div class="worksheet-head">
           <h4>Pronto a generare</h4>
-          <div class="worksheet-sub">Scegli i parametri a sinistra e crea una scheda vera, con domande, spazi di risposta e soluzioni.</div>
+          <div class="worksheet-sub">Scegli i parametri a sinistra per preparare una scheda o una traccia.</div>
         </div>`;
     });
 
@@ -1331,14 +1218,6 @@
     populateClasses();
     populateSubjects();
     renderLibrary();
-    createAiGate();
-
-    if (AI_ENDPOINT) {
-      aiStatus.textContent = 'AI collegata: endpoint configurato';
-      aiStatus.className = 'status-pill ok';
-    }
-
-    updateAiButtonState(false);
   </script>
 </body>
 </html>
