@@ -28,6 +28,12 @@
     .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
     .cta,.filters button{display:inline-block;border:1px solid var(--line);border-radius:.5rem;padding:.54rem .9rem;text-decoration:none;font:inherit}
     .cta.primary,.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#171a1c;font-weight:700}
+    .featured{padding-bottom:clamp(2rem,5vw,4rem)}
+    .featured h2{margin-bottom:1.15rem;font-size:clamp(1.7rem,3vw,2.4rem)}
+    .featured .card{background:linear-gradient(145deg,#213649,var(--panel));border-color:#4b6172}
+    .featured .card a{font-size:1.2rem;text-decoration-thickness:1px}
+    .card a:hover,.cta:hover{ text-decoration:underline }
+    .hero figure img{border:1px solid var(--line);box-shadow:0 1.25rem 3rem #070e1680}
     .catalogue{border-top:1px solid var(--line);padding-block:2.5rem 4rem}
     .finder{margin-block:1.5rem;display:grid;gap:.8rem}
     .finder label{display:block;font-weight:650}
@@ -48,21 +54,29 @@
 <body>
   <header><div class="wrap top">
     <a class="brand" href="#home">Franco Ficara Digital Studio</a>
-    <nav aria-label="Navigazione principale"><a href="#strumenti">Progetti e programmi</a><a href="#antitruffa">AntiTruffa</a><a href="https://cortocircuito.francoficara.com/">Corto Circuito</a></nav>
+    <nav aria-label="Navigazione principale"><a href="#strumenti">Progetti e programmi</a><a href="#antitruffa">AntiTruffa</a><a href="https://brancaleone.francoficara.com/">Brancaleone</a><a href="https://cortocircuito.francoficara.com/">Corto Circuito</a></nav>
   </div></header>
   <main>
     <section class="wrap hero" id="home">
       <div>
         <h1>Programmi, didattica e idee digitali</h1>
-        <p>Gli strumenti che ho sviluppato per la scuola, il video e la sicurezza online, insieme ai miei progetti di informazione e creatività.</p>
+        <p>Qui raccolgo i programmi che ho sviluppato per la scuola, il video e la sicurezza online, insieme al mio giornale e ai progetti dedicati a Brancaleone.</p>
         <div class="actions"><a class="cta primary" href="#strumenti">Esplora i progetti</a><a class="cta" href="https://cortocircuito.francoficara.com/">Leggi Corto Circuito</a></div>
       </div>
       <figure><img src="franco-brancaleone.webp" width="1120" height="630" alt="Franco Ficara con le barche da pesca del lungomare di Brancaleone sullo sfondo"><figcaption>Franco Ficara · Lungomare di Brancaleone</figcaption></figure>
     </section>
+    <section class="wrap featured" aria-labelledby="titolo-evidenza">
+      <h2 id="titolo-evidenza">In evidenza</h2>
+      <div class="grid">
+        <div class="card"><a href="https://antitruffa-clean.onrender.com/">AntiTruffa</a><p>Controlla messaggi e link sospetti.</p></div>
+        <div class="card"><a href="maestrokit.html">MaestroKit Primaria</a><p>Prepara lezioni, verifiche e materiali per la classe.</p></div>
+        <div class="card"><a href="https://brancaleone.francoficara.com/">Brancaleone nel Cuore</a><p>Esplora il paese, guarda la webcam sul mare e scopri libri e video.</p></div>
+      </div>
+    </section>
     <section class="wrap catalogue" id="strumenti" aria-labelledby="titolo-catalogo">
       <h2 id="titolo-catalogo">Progetti e programmi</h2>
       <div class="finder" id="ricerca-progetti" hidden>
-        <div><label for="cerca">Cerca un progetto</label><input id="cerca" type="search" placeholder="Es. video, scuola, QR"></div>
+        <div><label for="cerca">Cerca un progetto</label><input id="cerca" type="search" placeholder="Es. radio, scuola, QR"></div>
         <div class="filters" role="group" aria-label="Filtra per categoria"><button type="button" aria-pressed="true">Tutti</button><button type="button" aria-pressed="false">Sicurezza</button><button type="button" aria-pressed="false">Didattica</button><button type="button" aria-pressed="false">Utilità</button><button type="button" aria-pressed="false">Video</button><button type="button" aria-pressed="false">Territorio</button></div>
         <p id="risultati" role="status"></p>
       </div>
@@ -76,9 +90,11 @@
         <article class="card" data-category="Video"><span class="category">Video</span><h3>Franco Video Downloader</h3><p>Beta per Windows 10 e 11 a 64 bit, per scaricare video e audio autorizzati.</p><a href="https://blob59.github.io/franco-ficara-repository/apps/franco-video-downloader/">Scheda e download</a></article>
         <article class="card" data-category="Didattica"><span class="category">Didattica</span><h3>AI Tools</h3><p>Accedi agli strumenti di intelligenza artificiale per didattica e creatività.</p><a href="toolkit.html">Apri il toolkit</a></article>
         <article class="card" data-category="Territorio"><span class="category">Territorio</span><h3>Corto Circuito</h3><p>Leggi il giornale online, con notizie, fact-check, satira e cronaca locale.</p><a href="https://cortocircuito.francoficara.com/">Leggi il giornale</a></article>
+        <article class="card" data-category="Territorio"><span class="category">Territorio</span><h3>Brancaleone nel Cuore</h3><p>Il portale del paese con luoghi da visitare, libri, video, meteo e webcam sul mare.</p><a href="https://brancaleone.francoficara.com/">Visita il portale</a></article>
         <article class="card" data-category="Territorio"><span class="category">Territorio</span><h3>MeteoScudo</h3><p>Consulta il portale meteo e i collegamenti alle fonti istituzionali.</p><a href="https://meteo.francoficara.com/">Apri MeteoScudo</a></article>
         <article class="card" data-category="Territorio"><span class="category">Territorio</span><h3>Radio Luma PRO</h3><p>Ascolta la radio dal browser e scopri il progetto nato a Brancaleone.</p><a href="https://blob59.github.io/radio-luma-pro/">Apri Radio Luma PRO</a></article>
         <article class="card" data-category="Utilità"><span class="category">Utilità</span><h3>Franco Start</h3><p>Apri il portale di accesso ai progetti e ai contenuti digitali.</p><a href="https://start.francoficara.com/">Apri Franco Start</a></article>
+        <article class="card" data-category="Utilità"><span class="category">Utilità</span><h3>Franco Car Play</h3><p>Prototipo di una plancia web con radio, podcast e scorciatoie multimediali.</p><a href="https://github.com/blob59/aa-car-play-franco">Vedi il codice del prototipo</a></article>
         <article class="card" data-category="Utilità"><span class="category">Utilità</span><h3>FicaraWall</h3><p>Uno spazio personale per raccogliere link e appunti con tag. Richiede un account.</p><a href="ficarawall/">Apri FicaraWall</a></article>
       </div>
       <p class="actions"><a class="cta" href="https://blob59.github.io/franco-ficara-repository/">Visita il catalogo software</a></p>
@@ -89,7 +105,7 @@
     const finder = document.querySelector('#ricerca-progetti');
     const search = document.querySelector('#cerca');
     const buttons = [...finder.querySelectorAll('button')];
-    const cards = [...document.querySelectorAll('.card')];
+    const cards = [...document.querySelectorAll('#strumenti .card')];
     const status = document.querySelector('#risultati');
     let category = 'Tutti';
 
