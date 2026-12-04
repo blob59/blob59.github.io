@@ -57,10 +57,12 @@ async function signUp() {
     return;
   }
 
-  const { error } = await sb.auth.signUp({ email, password });
+  const { data, error } = await sb.auth.signUp({ email, password });
   if (error) return alert(error.message);
 
-  alert("Account creato! Se la conferma email è attiva, controlla la posta.");
+  if (data.session) return;
+  const status = $("regStatus");
+  if (status) status.textContent = "Per completare la registrazione, apri il link di conferma. Se la mail manca, controlla Spam o prova a reinviarla.";
 }
 
 async function signIn() {
@@ -184,6 +186,28 @@ function renderAuthState() {
 // INIT + EVENTI
 // ===============================
 regBtn.onclick = signUp;
+const resendBtn = $("resendBtn");
+resendBtn?.addEventListener("click", async () => {
+  const email = regEmail.value.trim();
+  const status = $("regStatus");
+  if (!email || !regEmail.checkValidity()) {
+    status.textContent = "Inserisci l’indirizzo usato per registrarti.";
+    return;
+  }
+
+  resendBtn.disabled = true;
+  status.textContent = "Richiesta in corso…";
+  try {
+    const { error } = await sb.auth.resend({ type: "signup", email });
+    status.textContent = error
+      ? "Reinvio non riuscito. " + error.message
+      : "Richiesta accettata. Controlla la posta e lo spam.";
+  } catch {
+    status.textContent = "Reinvio non riuscito. Riprova tra poco.";
+  } finally {
+    resendBtn.disabled = false;
+  }
+});
 logBtn.onclick = signIn;
 logoutBtn.onclick = signOut;
 addBtn.onclick = addPost;
