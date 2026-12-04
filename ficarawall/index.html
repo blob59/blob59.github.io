@@ -97,11 +97,23 @@
 
         <div class="card">
           <h2 style="margin:0 0 6px;">Accedi</h2>
-          <input id="logEmail" placeholder="Email" />
+          <input id="logEmail" type="email" autocomplete="username" placeholder="Email" />
           <input id="logPass" placeholder="Password" type="password" />
           <button id="logBtn">Accedi</button>
+          <button id="resetBtn" type="button">Password dimenticata?</button>
+          <p id="resetStatus" class="muted mini" role="status"></p>
         </div>
       </div>
+    </section>
+
+    <section id="recoveryBox" class="card" hidden>
+      <h2>Imposta una nuova password</h2>
+      <form id="recoveryForm">
+        <label for="newPassword">Nuova password</label>
+        <input id="newPassword" type="password" autocomplete="new-password" minlength="6" required />
+        <button id="savePassword" type="submit">Salva password</button>
+      </form>
+      <p id="recoveryStatus" class="muted mini" role="status"></p>
     </section>
 
     <section id="wallBox" style="display:none;">
@@ -126,6 +138,6 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
