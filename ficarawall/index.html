@@ -88,10 +88,11 @@
       <div class="grid2">
         <div class="card">
           <h2 style="margin:0 0 6px;">Registrati</h2>
-          <input id="regEmail" placeholder="Email" />
+          <input id="regEmail" type="email" autocomplete="email" placeholder="Email" />
           <input id="regPass" placeholder="Password (min 6)" type="password" />
           <button id="regBtn">Crea account</button>
-          <p class="muted mini">Se la conferma email è attiva su Supabase, ti arriva una mail.</p>
+          <button id="resendBtn" type="button">Reinvia email di conferma</button>
+          <p id="regStatus" class="muted mini" role="status"></p>
         </div>
 
         <div class="card">
@@ -125,6 +126,6 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>
